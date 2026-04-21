@@ -1,0 +1,12 @@
+# Environment variables — never commit your API key
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
