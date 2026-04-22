@@ -12,14 +12,45 @@ Built as a portfolio project to demonstrate applied AI thinking in an FP&A and Q
 4. Calls the Claude API with the analysis context
 5. Outputs a concise executive insight summary with prioritized recommendations
 
+## Sample Output
+
+**[View the full notebook with live output →](https://nbviewer.org/github/adixit22/gravitas-fpa-agent/blob/main/notebooks/fpa_agent.ipynb)**
+
+**[Read the full executive report →](sample_output/executive_report.txt)**
+
+### Store Performance Summary (Jan–Feb 2025)
+
+| Store | Region | Avg Rev Variance | Avg Gross Margin | Avg Labor Ratio | Total Actual Rev |
+|---|---|---|---|---|---|
+| Airport Terminal | East | **-28.9%** ⚠️ | 56.0% | 30.0% ⚠️ | $299,000 |
+| Industrial Zone | East | **-25.5%** ⚠️ | 52.0% ⚠️ | 30.0% ⚠️ | $210,000 |
+| Highway Junction | North | **-25.3%** ⚠️ | 55.0% | 30.0% ⚠️ | $263,000 |
+| Riverside Park | North | -9.9% | 55.0% | 30.0% ⚠️ | $299,000 |
+| Downtown Core | East | -5.1% | 60.0% | 25.0% | $370,000 |
+| University District | West | -0.9% | 58.8% | 25.0% | $359,000 |
+| Suburban Plaza | North | +2.0% | 60.0% | 25.0% | $410,000 |
+| Lakeside Drive | East | +2.6% | 61.0% | 25.0% | $443,000 |
+| Westside Mall | West | +6.7% | 60.0% | 25.0% | $496,000 |
+| City Centre | West | **+7.9%** ✅ | 62.0% ✅ | 25.0% | $545,000 |
+
+*QSR benchmarks: Gross Margin ~60% | Labor Ratio 25–28% | Revenue Variance ±5% acceptable*
+
+### Executive Insight (Claude-generated)
+
+> Airport Terminal and Industrial Zone are the most critical concerns — both missed forecast by 25–29% across consecutive months with worsening trends, below-benchmark gross margins (52–56%), and labor ratios running at 30% against a 28% target. Highway Junction mirrors the same pattern. City Centre and Westside Mall are the standouts, running 7–9% ahead of forecast with 60–62% gross margins. **Recommended actions: (1) demand-side diagnostic at Airport Terminal and Highway Junction, (2) COGS and labor structure review at Industrial Zone, (3) Q2 forecast reset for all three underperformers before the trend compounds.**
+
 ## Project Structure
 
 ```
 gravitas-fpa-agent/
 ├── data/
-│   └── qsr_sales_data.csv     # Fictional QSR store data (10 stores, 2 months)
+│   ├── qsr_sales_data.csv          # Fictional QSR store data (10 stores, 2 months)
+│   └── fpa_insight_report.docx     # Formatted Word report output
 ├── notebooks/
-│   └── fpa_agent.ipynb        # Main Jupyter notebook — run this
+│   └── fpa_agent.ipynb             # Main Jupyter notebook — run this
+├── sample_output/
+│   ├── executive_report.txt        # Full Claude-generated executive summary
+│   └── store_metrics.md            # Store-level metrics table
 ├── .env.example               # Template for environment variables
 ├── .gitignore                 # Excludes .env and other non-committed files
 └── README.md
@@ -65,12 +96,6 @@ Run all cells top to bottom. The final cell prints the executive insight summary
 **Why Claude for the summary?** The data analysis tells you what happened. Claude translates it into what it means and what to do about it — which is the part that actually matters to a CFO or PE Operating Partner.
 
 **Why .env + python-dotenv?** API keys should never live in code or notebooks. This is the minimal, industry-standard approach that prevents accidental leaks via GitHub.
-
-## Sample Output
-
-The agent produces output along the lines of:
-
-> Airport Terminal and Highway Junction are persistent underperformers, missing revenue forecast by 25-33% across both months. Labor ratios at several East region stores exceed the 28% benchmark, compressing margins despite adequate gross margin percentages. Recommended actions: (1) investigate demand-side issues at Airport Terminal, (2) review labor scheduling at East region stores, (3) reassess Q2 forecasts for Highway Junction given two consecutive misses.
 
 ## About
 
